@@ -1,4 +1,7 @@
-package ru.ArAdSn.domain;
+package ru.ArAdSn.infrastructure;
+
+import ru.ArAdSn.domain.SimSale;
+import ru.ArAdSn.domain.SimSaleRepository;
 
 import java.util.ArrayList;
 import java.util.List;
