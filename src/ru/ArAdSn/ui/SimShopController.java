@@ -16,9 +16,13 @@ public class SimShopController implements SimShopListener {
 
     @Override
     public void onAdd() {
-        String[] f = view.formValues();       // ФИО, серия, номер, код, телефон, дата
-        String tariff = view.filterTariff();  // тариф из отдельного контрола
+        String[] f = view.formValues();       // 0:ФИО, 1:серия, 2:номер, 3:код, 4:телефон, 5:дата, 6:тариф
+
+        // Берем тариф из формы (индекс 6), а НЕ из фильтра!
+        String tariff = f[6];
+
         String result = model.tryAdd(f[0], f[1], f[2], f[3], f[4], f[5], tariff);
+
         if ("= запись добавлена".equals(result)) {
             view.clearError();
             refresh();
